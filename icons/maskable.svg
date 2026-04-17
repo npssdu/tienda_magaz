@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Icono “maskable”: fondo sólido para recortes.
+  Si luego lo reemplazas por PNG, mantén margen de seguridad alrededor del logo.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Maga'z maskable">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD1DC"/>
+      <stop offset="1" stop-color="#FFF1F6"/>
+    </linearGradient>
+
+    <linearGradient id="magazPink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD1DC"/>
+      <stop offset="1" stop-color="#F8B8C7"/>
+    </linearGradient>
+
+    <linearGradient id="magazInk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D85C79"/>
+      <stop offset="1" stop-color="#B84C65"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Área “segura” centrada (mantén el contenido dentro de este círculo) -->
+  <circle cx="256" cy="256" r="190" fill="url(#magazPink)"/>
+  <circle cx="256" cy="256" r="164" fill="none" stroke="#D46882" stroke-width="10" opacity="0.9"/>
+
+  <text x="256" y="236" text-anchor="middle" font-size="150" font-weight="700"
+    font-family="Segoe Script, Brush Script MT, cursive" fill="url(#magazInk)" opacity="0.95">MGz</text>
+
+  <path d="M202 270 C232 294, 280 294, 310 270" fill="none" stroke="#D46882" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+
+  <text x="246" y="340" text-anchor="middle" font-size="92" font-weight="700"
+    font-family="Segoe Script, Brush Script MT, cursive" fill="url(#magazInk)" opacity="0.95">Maga'z</text>
+
+  <!-- Labial (simplificado) -->
+  <g transform="translate(330 288) rotate(-8)">
+    <rect x="40" y="76" width="46" height="88" rx="16" fill="#EAA0B2"/>
+    <rect x="40" y="108" width="46" height="56" rx="16" fill="#D78198"/>
+    <rect x="44" y="26" width="38" height="70" rx="18" fill="#F2B3C2"/>
+    <path d="M50 44 C62 28, 80 30, 80 56 C80 82, 50 82, 50 56 Z" fill="#D85C79"/>
+  </g>
+</svg>

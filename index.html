@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <!-- PWA meta -->
+    <meta name="theme-color" content="#D85C79" />
+    <meta name="description" content="Maga'z — tienda de maquillaje (demo PWA)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="icons/icon-512.svg" />
+
+    <title>Maga'z — Tienda de Maquillaje</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!--
+      App Shell:
+      - Header sticky (app bar)
+      - Main scrollable
+      - Bottom nav (solo móvil)
+      - Drawer (carrito) + Modal (vista rápida)
+    -->
+    <div class="app-shell">
+      <header class="app-header" role="banner">
+        <div class="announce-bar" role="note">envíos gratis a todo colombia desde $100.000</div>
+
+        <div class="app-header__inner">
+          <!-- Logo centrado (más grande) -->
+          <button class="brand brand--center" id="goHomeBtn" type="button" aria-label="Ir a inicio">
+            <img class="brand__logo brand__logo--big" src="assets/logo.svg" width="56" height="56" alt="Maga'z" />
+          </button>
+
+          <!-- Fila: menú + buscador + carrito -->
+          <div class="top-row" aria-label="Buscar y acciones">
+            <button class="icon-btn" id="openMenuBtn" type="button" aria-label="Abrir menú">
+              <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 6h16a1 1 0 1 0 0-2H4a1 1 0 1 0 0 2Zm16 5H4a1 1 0 1 0 0 2h16a1 1 0 1 0 0-2Zm0 7H4a1 1 0 1 0 0 2h16a1 1 0 1 0 0-2Z" fill="currentColor" />
+              </svg>
+            </button>
+
+            <div class="search" role="search">
+              <label class="sr-only" for="searchInput">Buscar productos</label>
+              <input id="searchInput" type="search" inputmode="search" placeholder="Buscar" autocomplete="off" />
+            </div>
+
+            <button class="icon-btn cart-btn" id="openCartBtn" type="button" aria-label="Abrir carrito">
+              <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path
+                  d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2ZM6.2 6l.94 2h10.5c.75 0 1.4.41 1.75 1.02.18.32.26.7.2 1.08l-.83 5.02A2 2 0 0 1 16.8 17H8.2a2 2 0 0 1-1.9-1.37L3.3 3H2a1 1 0 1 1 0-2h2.1c.43 0 .81.28.94.7L6.2 6Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span class="badge" id="cartBadge" aria-label="Artículos en carrito">0</span>
+            </button>
+          </div>
+
+          <!-- Menú flotante -->
+          <nav class="floating-menu" id="floatingMenu" aria-label="Menú principal">
+            <div class="floating-menu__track" role="list">
+              <button class="floating-menu__btn is-active" type="button" data-menu="new" role="listitem">NUEVO</button>
+              <button class="floating-menu__btn" type="button" data-menu="offers" role="listitem">OFERTAS</button>
+              <button class="floating-menu__btn" type="button" data-menu="brands" role="listitem">MARCAS</button>
+              <button class="floating-menu__btn" type="button" data-menu="makeup" role="listitem">MAQUILLAJE</button>
+              <button class="floating-menu__btn" type="button" data-menu="skincare" role="listitem">CUIDADO FACIAL</button>
+              <button class="floating-menu__btn" type="button" data-menu="accessories" role="listitem">ACCESORIOS</button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main class="app-main" id="appMain" role="main">
+        <!-- Pull-to-refresh (visual) -->
+        <div class="ptr" id="ptr" aria-hidden="true">
+          <div class="ptr__spinner" aria-hidden="true"></div>
+          <div class="ptr__text" id="ptrText">Desliza para refrescar</div>
+        </div>
+
+        <!-- Placeholder oculto: compatibilidad con JS cacheado antiguo -->
+        <button id="heroCtaBtn" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+
+        <!-- VISTA: Inicio -->
+        <section class="view is-active" id="viewHome" data-view="home" aria-label="Inicio">
+          <div class="page">
+            <section class="section" aria-label="Publicidad">
+              <div class="ads-scroller" id="adsScroller" aria-label="Publicidad">
+                <article class="ad-card">
+                  <p class="ad-card__title">Ofertas por tiempo limitado</p>
+                  <p class="ad-card__text">Aprovecha productos seleccionados.</p>
+                </article>
+                <article class="ad-card">
+                  <p class="ad-card__title">Nuevos lanzamientos</p>
+                  <p class="ad-card__text">Lo más reciente en tu rutina.</p>
+                </article>
+                <article class="ad-card">
+                  <p class="ad-card__title">Envíos a todo Colombia</p>
+                  <p class="ad-card__text">Gratis desde $100.000.</p>
+                </article>
+                <article class="ad-card">
+                  <p class="ad-card__title">Marcas favoritas</p>
+                  <p class="ad-card__text">Descubre tus indispensables.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="section scroll-target" id="sectionCategories" aria-label="Categorías destacadas">
+              <div class="section__head section__head--center">
+                <h2>Categorías</h2>
+              </div>
+              <div class="category-row category-row--circles" id="categoryHighlights"></div>
+            </section>
+
+            <section class="section scroll-target" id="sectionNewArrivals" aria-label="Novedades">
+              <div class="section__head section__head--center">
+                <h2>NOVEDADES!</h2>
+              </div>
+              <div class="product-grid" id="productGridNew" aria-live="polite"></div>
+            </section>
+
+            <section class="section scroll-target" id="sectionBrands" aria-label="Marcas">
+              <div class="section__head section__head--center">
+                <h2>Marcas</h2>
+              </div>
+              <div class="brand-row" id="brandRow" aria-label="Listado de marcas"></div>
+            </section>
+
+            <section class="section scroll-target" id="sectionProducts" aria-label="Listado de productos">
+              <div class="section__head">
+                <h2>Productos</h2>
+                <p class="muted" id="resultsMeta">—</p>
+              </div>
+              <div class="product-grid" id="productGridHome" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VISTA: Categorías -->
+        <section class="view" id="viewCategories" data-view="categories" aria-label="Categorías">
+          <div class="page">
+            <section class="section" aria-label="Filtros">
+              <div class="section__head">
+                <h2>Filtrar</h2>
+                <p class="muted">Por categoría</p>
+              </div>
+              <div class="chip-row" id="categoryChips"></div>
+            </section>
+
+            <section class="section" aria-label="Resultados">
+              <div class="section__head">
+                <h2>Resultados</h2>
+                <p class="muted" id="resultsMetaCategories">—</p>
+              </div>
+              <div class="product-grid" id="productGridCategories" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VISTA: Perfil (placeholder) -->
+        <section class="view" id="viewProfile" data-view="profile" aria-label="Perfil">
+          <div class="page">
+            <section class="section">
+              <div class="section__head">
+                <h2>Perfil</h2>
+                <p class="muted">Sección demo</p>
+              </div>
+
+              <div class="card card--padded">
+                <h3>Hola</h3>
+                <p class="muted">
+                  Esta sección existe para completar la navegación tipo app.
+                  Aquí podrías añadir login, direcciones y pedidos.
+                </p>
+                <button class="btn" type="button" disabled>Iniciar sesión (próximamente)</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Nav (móvil) -->
+      <nav class="bottom-nav" aria-label="Navegación inferior">
+        <button class="bottom-nav__item is-active" type="button" data-nav="home" aria-label="Inicio">
+          <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 3 3 10v11a1 1 0 0 0 1 1h6v-7h4v7h6a1 1 0 0 0 1-1V10l-9-7Z" fill="currentColor" />
+          </svg>
+          <span>Inicio</span>
+        </button>
+
+        <button class="bottom-nav__item" type="button" data-nav="categories" aria-label="Categorías">
+          <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z" fill="currentColor" />
+          </svg>
+          <span>Categorías</span>
+        </button>
+
+        <button class="bottom-nav__item" type="button" data-nav="cart" aria-label="Mi carrito">
+          <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2ZM6.2 6l.94 2h10.5c.75 0 1.4.41 1.75 1.02.18.32.26.7.2 1.08l-.83 5.02A2 2 0 0 1 16.8 17H8.2a2 2 0 0 1-1.9-1.37L3.3 3H2a1 1 0 1 1 0-2h2.1c.43 0 .81.28.94.7L6.2 6Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span>Carrito</span>
+        </button>
+
+        <button class="bottom-nav__item" type="button" data-nav="profile" aria-label="Perfil">
+          <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span>Perfil</span>
+        </button>
+      </nav>
+
+      <!-- Backdrop (para drawer) -->
+      <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+      <!-- Drawer: Carrito -->
+      <aside class="drawer" id="cartDrawer" aria-label="Carrito de compras" aria-hidden="true">
+        <header class="drawer__head">
+          <h2>Mi carrito</h2>
+          <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Cerrar carrito">×</button>
+        </header>
+
+        <div class="drawer__body">
+          <div class="cart-empty" id="cartEmpty">
+            <p class="muted">Tu carrito está vacío.</p>
+          </div>
+          <div class="cart-list" id="cartList"></div>
+        </div>
+
+        <footer class="drawer__foot">
+          <div class="total-row">
+            <span>Total</span>
+            <strong id="cartTotal">—</strong>
+          </div>
+          <button class="btn btn-primary" id="checkoutBtn" type="button" disabled>Finalizar compra (demo)</button>
+          <p class="muted tiny">Demo: sin pago real.</p>
+        </footer>
+      </aside>
+
+      <!-- Modal: Vista rápida -->
+      <div
+        class="modal"
+        id="productModal"
+        tabindex="-1"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Vista rápida de producto"
+      >
+        <div class="modal__panel" role="document">
+          <header class="modal__head">
+            <h2 class="modal__title" id="modalTitle">Producto</h2>
+            <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Cerrar">×</button>
+          </header>
+
+          <div class="modal__body">
+            <img class="modal__image" id="modalImage" alt="" />
+            <p class="muted" id="modalCategory">—</p>
+            <p class="modal__price" id="modalPrice">—</p>
+            <p class="muted" id="modalDesc">—</p>
+            <button class="btn btn-primary" id="modalAddBtn" type="button">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

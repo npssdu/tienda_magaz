@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Icono SVG (512x512) basado en el logo proporcionado -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Maga'z">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1EEF2"/>
+      <stop offset="0.55" stop-color="#EDEBF6"/>
+      <stop offset="1" stop-color="#FFD1DC"/>
+    </linearGradient>
+
+    <linearGradient id="magazPink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD1DC"/>
+      <stop offset="1" stop-color="#F8B8C7"/>
+    </linearGradient>
+
+    <linearGradient id="magazInk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D85C79"/>
+      <stop offset="1" stop-color="#B84C65"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2A1C23" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="120" fill="url(#bg)"/>
+
+  <g filter="url(#softShadow)">
+    <circle cx="256" cy="256" r="236" fill="url(#magazPink)"/>
+    <circle cx="256" cy="256" r="204" fill="none" stroke="#D46882" stroke-width="10" opacity="0.9"/>
+  </g>
+
+  <text x="256" y="215" text-anchor="middle" font-size="150" font-weight="700"
+    font-family="Segoe Script, Brush Script MT, cursive" fill="url(#magazInk)" opacity="0.95">MGz</text>
+
+  <path d="M210 250 C238 272, 274 272, 302 250" fill="none" stroke="#D46882" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+
+  <text x="246" y="320" text-anchor="middle" font-size="92" font-weight="700"
+    font-family="Segoe Script, Brush Script MT, cursive" fill="url(#magazInk)" opacity="0.95">Maga'z</text>
+
+  <!-- Labial (simplificado) -->
+  <g transform="translate(346 270) rotate(-8)">
+    <rect x="40" y="76" width="46" height="88" rx="16" fill="#EAA0B2"/>
+    <rect x="40" y="108" width="46" height="56" rx="16" fill="#D78198"/>
+    <rect x="44" y="26" width="38" height="70" rx="18" fill="#F2B3C2"/>
+    <path d="M50 44 C62 28, 80 30, 80 56 C80 82, 50 82, 50 56 Z" fill="#D85C79"/>
+  </g>
+
+  <!-- Bloque BY MARÍA GÁLVEZ -->
+  <g transform="translate(96 362)">
+    <rect x="0" y="0" width="320" height="100" rx="18" fill="#F7C8D4" opacity="0.55" stroke="#D46882" stroke-width="2"/>
+
+    <line x1="78" y1="40" x2="142" y2="40" stroke="#D46882" stroke-width="3" opacity="0.75"/>
+    <line x1="178" y1="40" x2="242" y2="40" stroke="#D46882" stroke-width="3" opacity="0.75"/>
+
+    <text x="160" y="46" text-anchor="middle" font-size="18" font-weight="800"
+      font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+      fill="#B84C65" letter-spacing="2">BY</text>
+
+    <text x="160" y="74" text-anchor="middle" font-size="28" font-weight="900"
+      font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+      fill="#B84C65" letter-spacing="1.2">MARÍA GÁLVEZ</text>
+  </g>
+</svg>

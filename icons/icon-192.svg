@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Icono SVG (192x192) basado en el logo proporcionado -->
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="Maga'z">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1EEF2"/>
+      <stop offset="0.55" stop-color="#EDEBF6"/>
+      <stop offset="1" stop-color="#FFD1DC"/>
+    </linearGradient>
+
+    <linearGradient id="pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD1DC"/>
+      <stop offset="1" stop-color="#F8B8C7"/>
+    </linearGradient>
+
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D85C79"/>
+      <stop offset="1" stop-color="#B84C65"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#2A1C23" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="192" height="192" rx="44" fill="url(#bg)"/>
+
+  <g filter="url(#shadow)">
+    <circle cx="96" cy="96" r="82" fill="url(#pink)"/>
+    <circle cx="96" cy="96" r="70" fill="none" stroke="#D46882" stroke-width="4" opacity="0.9"/>
+  </g>
+
+  <text x="96" y="92" text-anchor="middle" font-size="60" font-weight="700"
+    font-family="Segoe Script, Brush Script MT, cursive" fill="url(#ink)" opacity="0.95">MGz</text>
+
+  <path d="M74 104 C84 112, 108 112, 118 104" fill="none" stroke="#D46882" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+
+  <text x="92" y="134" text-anchor="middle" font-size="36" font-weight="700"
+    font-family="Segoe Script, Brush Script MT, cursive" fill="url(#ink)" opacity="0.95">Maga'z</text>
+
+  <!-- Labial (simplificado) -->
+  <g transform="translate(120 118) rotate(-8)">
+    <rect x="18" y="32" width="16" height="30" rx="6" fill="#EAA0B2"/>
+    <rect x="18" y="44" width="16" height="18" rx="6" fill="#D78198"/>
+    <rect x="19" y="14" width="14" height="22" rx="7" fill="#F2B3C2"/>
+    <path d="M21 20 C25 15, 33 15, 33 24 C33 33, 21 33, 21 24 Z" fill="#D85C79"/>
+  </g>
+</svg>
