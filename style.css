@@ -792,10 +792,10 @@ input:focus {
   background: rgba(216, 92, 121, 0.1);
 }
 
-/* Grid de productos (1 columna mobile) */
+/* Grid de productos (2 columnas en móvil) */
 .product-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1663,7 +1663,7 @@ body.is-modal-open .modal__panel {
   filter: brightness(0.98);
 }
 
-/* Responsive: 1 -> 2 -> 3 -> 4 columnas */
+/* Responsive: 2 (móvil) -> 3 -> 4 columnas */
 @media (min-width: 560px) {
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

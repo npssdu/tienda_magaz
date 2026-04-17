@@ -7,14 +7,14 @@
   (por ejemplo con `python -m http.server`).
 */
 
-const CACHE_NAME = 'magaz-shell-v15';
+const CACHE_NAME = 'magaz-shell-v16';
 
 // Archivos esenciales (app shell)
 const APP_SHELL = [
   './',
   './index.html',
-  '/style.css?v=15',
-  '/script.js?v=15',
+  '/style.css?v=16',
+  '/script.js?v=16',
   './manifest.json',
   './productos.csv',
   './assets/logo.svg',
