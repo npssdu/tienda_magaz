@@ -15,7 +15,7 @@
     <link rel="apple-touch-icon" href="icons/icon-512.svg" />
 
     <title>Maga'z — Tienda de Maquillaje</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=15" />
   </head>
 
   <body>
@@ -38,6 +38,11 @@
 
           <!-- Fila: menú + buscador + carrito -->
           <div class="top-row" aria-label="Buscar y acciones">
+            <!-- Logo compacto: aparece al hacer scroll (queda a la izquierda del menú) -->
+            <button class="icon-btn brand-compact" id="goHomeBtnCompact" type="button" aria-label="Ir a inicio">
+              <img class="brand-compact__logo" src="assets/logo.svg" width="28" height="28" alt="" aria-hidden="true" />
+            </button>
+
             <button class="icon-btn" id="openMenuBtn" type="button" aria-label="Abrir menú">
               <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M4 6h16a1 1 0 1 0 0-2H4a1 1 0 1 0 0 2Zm16 5H4a1 1 0 1 0 0 2h16a1 1 0 1 0 0-2Zm0 7H4a1 1 0 1 0 0 2h16a1 1 0 1 0 0-2Z" fill="currentColor" />
@@ -88,23 +93,49 @@
         <section class="view is-active" id="viewHome" data-view="home" aria-label="Inicio">
           <div class="page">
             <section class="section" aria-label="Publicidad">
-              <div class="ads-scroller" id="adsScroller" aria-label="Publicidad">
-                <article class="ad-card">
-                  <p class="ad-card__title">Ofertas por tiempo limitado</p>
-                  <p class="ad-card__text">Aprovecha productos seleccionados.</p>
-                </article>
-                <article class="ad-card">
-                  <p class="ad-card__title">Nuevos lanzamientos</p>
-                  <p class="ad-card__text">Lo más reciente en tu rutina.</p>
-                </article>
-                <article class="ad-card">
-                  <p class="ad-card__title">Envíos a todo Colombia</p>
-                  <p class="ad-card__text">Gratis desde $100.000.</p>
-                </article>
-                <article class="ad-card">
-                  <p class="ad-card__title">Marcas favoritas</p>
-                  <p class="ad-card__text">Descubre tus indispensables.</p>
-                </article>
+              <div class="ads-carousel" aria-label="Publicidad">
+                <button class="ads-carousel__nav ads-carousel__nav--prev" id="adsPrevBtn" type="button" aria-label="Publicidad anterior">
+                  <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M15.4 4.6a1 1 0 0 1 0 1.4L9.4 12l6 6a1 1 0 1 1-1.4 1.4l-6.7-6.7a1 1 0 0 1 0-1.4L14 4.6a1 1 0 0 1 1.4 0Z" fill="currentColor" />
+                  </svg>
+                </button>
+
+                <div class="ads-carousel__viewport" id="adsScroller" tabindex="0" aria-label="Publicidad">
+                  <div class="ads-carousel__track" id="adsTrack">
+                    <div class="ads-slide" role="group" aria-label="Publicidad 1">
+                      <img
+                        src="publicidad/publicidad1.jpg"
+                        alt="Publicidad 1"
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="ads-slide" role="group" aria-label="Publicidad 2">
+                      <img
+                        src="publicidad/publicidad2.jpg"
+                        alt="Publicidad 2"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="ads-slide" role="group" aria-label="Publicidad 3">
+                      <img
+                        src="publicidad/publicidad3.jpg"
+                        alt="Publicidad 3"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <button class="ads-carousel__nav ads-carousel__nav--next" id="adsNextBtn" type="button" aria-label="Publicidad siguiente">
+                  <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M8.6 19.4a1 1 0 0 1 0-1.4l6-6-6-6a1 1 0 1 1 1.4-1.4l6.7 6.7a1 1 0 0 1 0 1.4L10 19.4a1 1 0 0 1-1.4 0Z" fill="currentColor" />
+                  </svg>
+                </button>
+
+                <div class="ads-carousel__dots" id="adsDots" aria-label="Indicadores de publicidad"></div>
               </div>
             </section>
 
@@ -180,6 +211,136 @@
             </section>
           </div>
         </section>
+
+        <!-- Logo grande (antes del footer) -->
+        <section class="footer-brand-block" aria-label="Marca">
+          <div class="page footer-brand-block__inner">
+            <img
+              class="footer-brand-block__logo"
+              src="assets/logo.svg"
+              alt="Maga'z"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </section>
+
+        <!-- Footer (estilo referencia) -->
+        <footer class="site-footer" aria-label="Pie de página">
+          <div class="site-footer__top">
+            <div class="page site-footer__grid">
+              <section class="site-footer__col" aria-label="Links de interés">
+                <h3 class="site-footer__title">LINKS DE INTERÉS</h3>
+                <ul class="site-footer__list">
+                  <li><a class="site-footer__link" href="#">¿Qué es Maga'z?</a></li>
+                  <li><a class="site-footer__link" href="#">Nuestra historia</a></li>
+                  <li><a class="site-footer__link" href="#">Nuestras tiendas</a></li>
+                  <li><a class="site-footer__link" href="#">Preguntas frecuentes</a></li>
+                  <li><a class="site-footer__link" href="#">Términos y condiciones</a></li>
+                  <li><a class="site-footer__link" href="#">Mi cuenta</a></li>
+                </ul>
+              </section>
+
+              <section class="site-footer__col" aria-label="Explorar">
+                <h3 class="site-footer__title">EXPLORAR</h3>
+                <ul class="site-footer__list">
+                  <li><a class="site-footer__link" href="#">Productos nuevos</a></li>
+                  <li><a class="site-footer__link" href="#">Tamaños mini</a></li>
+                  <li><a class="site-footer__link" href="#">Kits y sets</a></li>
+                  <li><a class="site-footer__link" href="#">Marcas</a></li>
+                  <li><a class="site-footer__link" href="#">Regalos por compra</a></li>
+                  <li><a class="site-footer__link" href="#">Contáctanos</a></li>
+                </ul>
+              </section>
+
+              <section class="site-footer__col" aria-label="Servicio al cliente">
+                <h3 class="site-footer__title">SERVICIO AL CLIENTE</h3>
+                <p class="site-footer__text"><strong>Horario:</strong> Lunes a Viernes</p>
+                <p class="site-footer__text">9:00am a 6:00pm</p>
+                <p class="site-footer__text">
+                  <a class="site-footer__link" href="mailto:shop@magaz.com">shop@magaz.com</a>
+                </p>
+              </section>
+
+              <section class="site-footer__col" aria-label="Suscríbete">
+                <h3 class="site-footer__title">SUSCRÍBETE</h3>
+                <p class="site-footer__text">
+                  Registra tu email para enterarte de promociones,
+                  lanzamientos y más.
+                </p>
+
+                <form class="footer-subscribe" action="#" method="post" aria-label="Formulario de suscripción">
+                  <div class="footer-subscribe__row">
+                    <label class="sr-only" for="subscribeEmail">Correo electrónico</label>
+                    <input
+                      id="subscribeEmail"
+                      class="footer-subscribe__input"
+                      type="email"
+                      inputmode="email"
+                      autocomplete="email"
+                      placeholder="Ingresa tu dirección de email"
+                    />
+                    <button class="footer-subscribe__btn" type="submit" aria-label="Suscribirme">OK</button>
+                  </div>
+
+                  <label class="footer-subscribe__consent">
+                    <input type="checkbox" />
+                    <span>
+                      He leído y acepto las
+                      <a class="site-footer__link" href="#">Políticas de Tratamiento de Datos</a>
+                    </span>
+                  </label>
+                </form>
+
+                <div class="site-footer__social" aria-label="Síguenos en">
+                  <p class="site-footer__social-title">SÍGUENOS EN</p>
+                  <div class="site-footer__social-row">
+                    <a class="social-btn" href="#" aria-label="Instagram" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path
+                          d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm-5 4.5A5.5 5.5 0 1 1 6.5 14 5.5 5.5 0 0 1 12 8.5Zm0 2A3.5 3.5 0 1 0 15.5 14 3.5 3.5 0 0 0 12 10.5ZM18.25 6.8a1.2 1.2 0 1 1-1.2-1.2 1.2 1.2 0 0 1 1.2 1.2Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </a>
+                    <a class="social-btn" href="#" aria-label="TikTok" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path
+                          d="M16.5 3c.2 1.7 1.5 3.4 3.5 3.6V9c-1.7 0-3.1-.5-4.2-1.4V15a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v2.7a3.5 3.5 0 1 0 2.5 3.3V3h3.2Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </a>
+                    <a class="social-btn" href="#" aria-label="Facebook" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path
+                          d="M14 8h2V5h-2c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.1l.9-3H13V9c0-.6.4-1 1-1Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="site-footer__bottom">
+            <div class="page site-footer__bottom-inner">
+              <div class="site-footer__payments" aria-label="Medios de pago">
+                <span class="site-footer__bottom-label">MEDIOS DE PAGO</span>
+                <div class="site-footer__badges" aria-hidden="true">
+                  <span class="site-footer__badge">VISA</span>
+                  <span class="site-footer__badge">Mastercard</span>
+                  <span class="site-footer__badge">PSE</span>
+                  <span class="site-footer__badge">Efecty</span>
+                  <span class="site-footer__badge">Addi</span>
+                </div>
+              </div>
+              <p class="site-footer__copyright">© 2026 Maga'z. Todos los derechos reservados.</p>
+            </div>
+          </div>
+        </footer>
       </main>
 
       <!-- Bottom Nav (móvil) -->
@@ -256,23 +417,51 @@
         aria-modal="true"
         aria-label="Vista rápida de producto"
       >
-        <div class="modal__panel" role="document">
-          <header class="modal__head">
-            <h2 class="modal__title" id="modalTitle">Producto</h2>
-            <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Cerrar">×</button>
-          </header>
+        <div class="modal__panel modal-product" role="document">
+          <button class="modal-product__close" id="closeModalBtn" type="button" aria-label="Cerrar">×</button>
 
-          <div class="modal__body">
-            <img class="modal__image" id="modalImage" alt="" />
-            <p class="muted" id="modalCategory">—</p>
-            <p class="modal__price" id="modalPrice">—</p>
-            <p class="muted" id="modalDesc">—</p>
-            <button class="btn btn-primary" id="modalAddBtn" type="button">Agregar al carrito</button>
+          <div class="modal-product__image-wrap" aria-hidden="true">
+            <img class="modal-product__image" id="modalImage" alt="" />
           </div>
+
+          <div class="modal-product__meta">
+            <p class="modal-product__category" id="modalCategory">Categoría</p>
+            <h2 class="modal-product__title" id="modalTitle">Nombre producto</h2>
+            <p class="modal-product__brand" id="modalBrand">Marca</p>
+
+            <div class="modal-product__prices" aria-label="Precio">
+              <p class="modal-product__old" id="modalOldPrice" hidden></p>
+              <p class="modal-product__price" id="modalPrice">—</p>
+            </div>
+
+            <p class="modal-product__desc" id="modalDesc">—</p>
+          </div>
+
+          <button class="modal-product__cta" id="modalAddBtn" type="button">Añadir a la bolsa</button>
         </div>
       </div>
     </div>
 
-    <script src="script.js" defer></script>
+    <!-- WhatsApp (link directo al número) -->
+    <a
+      class="wa-fab"
+      href="https://wa.me/573143433441"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp: +57 314 343 3441"
+    >
+      <svg viewBox="0 0 32 32" width="26" height="26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+          d="M19.1 17.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.9 1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.4.1-.1.2-.2.3-.4.1-.2.1-.3 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.3 3.9.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1-.1-.1-.3-.2-.5-.3Z"
+          fill="currentColor"
+        />
+        <path
+          d="M16 3C9.4 3 4 8.4 4 15c0 2.1.5 4.1 1.6 5.9L4 29l8.4-1.6c1.1.6 2.4.9 3.6.9 6.6 0 12-5.4 12-12S22.6 3 16 3Zm0 23.1c-1.2 0-2.4-.3-3.4-.9l-.7-.4-5 .9.9-4.9-.4-.7c-1-1.6-1.5-3.4-1.5-5.2 0-5.6 4.5-10.1 10.1-10.1S26.1 9.4 26.1 15 21.6 26.1 16 26.1Z"
+          fill="currentColor"
+        />
+      </svg>
+    </a>
+
+    <script src="script.js?v=15" defer></script>
   </body>
 </html>

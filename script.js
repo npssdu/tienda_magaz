@@ -31,7 +31,7 @@ const FALLBACK_PRODUCTS = [
     oldPrice: 45000,
     price: 32000,
     image: 'imagenes/labial-rose.jpg',
-    description: ''
+    description: 'Lorem imsup'
   }
 ];
 
@@ -54,11 +54,16 @@ const els = {
   appMain: null,
   searchInput: null,
   goHomeBtn: null,
+  goHomeBtnCompact: null,
   heroCtaBtn: null,
 
   openMenuBtn: null,
   floatingMenu: null,
   adsScroller: null,
+  adsPrevBtn: null,
+  adsNextBtn: null,
+  adsDots: null,
+  adsTrack: null,
 
   productGridNew: null,
   brandRow: null,
@@ -90,6 +95,8 @@ const els = {
   modalTitle: null,
   modalImage: null,
   modalCategory: null,
+  modalBrand: null,
+  modalOldPrice: null,
   modalPrice: null,
   modalDesc: null,
   modalAddBtn: null,
@@ -108,11 +115,16 @@ async function init() {
   els.appMain = document.getElementById('appMain');
   els.searchInput = document.getElementById('searchInput');
   els.goHomeBtn = document.getElementById('goHomeBtn');
+  els.goHomeBtnCompact = document.getElementById('goHomeBtnCompact');
   els.heroCtaBtn = document.getElementById('heroCtaBtn');
 
   els.openMenuBtn = document.getElementById('openMenuBtn');
   els.floatingMenu = document.getElementById('floatingMenu');
   els.adsScroller = document.getElementById('adsScroller');
+  els.adsPrevBtn = document.getElementById('adsPrevBtn');
+  els.adsNextBtn = document.getElementById('adsNextBtn');
+  els.adsDots = document.getElementById('adsDots');
+  els.adsTrack = document.getElementById('adsTrack');
 
   els.productGridNew = document.getElementById('productGridNew');
   els.brandRow = document.getElementById('brandRow');
@@ -144,6 +156,8 @@ async function init() {
   els.modalTitle = document.getElementById('modalTitle');
   els.modalImage = document.getElementById('modalImage');
   els.modalCategory = document.getElementById('modalCategory');
+  els.modalBrand = document.getElementById('modalBrand');
+  els.modalOldPrice = document.getElementById('modalOldPrice');
   els.modalPrice = document.getElementById('modalPrice');
   els.modalDesc = document.getElementById('modalDesc');
   els.modalAddBtn = document.getElementById('modalAddBtn');
@@ -164,8 +178,11 @@ async function init() {
   // Eventos
   bindEvents();
 
-  // Publicidad auto-scroll
-  bindAdsAutoScroll();
+  // Header: colapsa al hacer scroll (PC + móvil)
+  bindHeaderCollapseOnScroll();
+
+  // Publicidad carrusel
+  bindAdsCarousel();
 
   // Modo standalone (cuando está instalada como PWA)
   setStandaloneClass();
@@ -185,6 +202,13 @@ function bindEvents() {
   els.goHomeBtn.addEventListener('click', () => {
     goToView('home');
   });
+
+  // Logo compacto: vuelve a Inicio
+  if (els.goHomeBtnCompact) {
+    els.goHomeBtnCompact.addEventListener('click', () => {
+      goToView('home');
+    });
+  }
 
   // CTA hero (si existe): lleva a productos
   if (els.heroCtaBtn) {
@@ -239,6 +263,11 @@ function bindEvents() {
     });
   });
 
+  // Footer (demo): evita recargas por submit
+  document.querySelectorAll('.footer-subscribe').forEach((form) => {
+    form.addEventListener('submit', (e) => e.preventDefault());
+  });
+
   // Teclado: Escape cierra overlays
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
@@ -253,6 +282,35 @@ function bindEvents() {
 
   // Pull-to-refresh (visual) sobre el contenedor scrolleable
   bindPullToRefresh();
+}
+
+/* =========================
+   Header colapsable (scroll)
+   ========================= */
+
+function bindHeaderCollapseOnScroll() {
+  const header = document.querySelector('.app-header');
+  if (!header || !els.appMain) return;
+
+  const COLLAPSE_AT = 12;
+  let rafId = 0;
+
+  function update() {
+    rafId = 0;
+    header.classList.toggle('is-collapsed', els.appMain.scrollTop > COLLAPSE_AT);
+  }
+
+  els.appMain.addEventListener(
+    'scroll',
+    () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(update);
+    },
+    { passive: true }
+  );
+
+  // Estado inicial (por si el navegador restaura scroll)
+  update();
 }
 
 /* =========================
@@ -416,9 +474,16 @@ function renderBrands(filteredProducts) {
 
   els.brandRow.innerHTML = '';
 
-  const brands = Array.from(new Set(filteredProducts.map((p) => String(p.brand || '').trim()).filter(Boolean))).sort((a, b) =>
-    a.localeCompare(b, 'es')
-  );
+  // Dedupe sin importar mayúsculas/minúsculas para que sea más fácil mantener el CSV.
+  const brandMap = new Map();
+  for (const p of filteredProducts) {
+    const b = String(p.brand || '').trim();
+    if (!b) continue;
+    const key = b.toLowerCase();
+    if (!brandMap.has(key)) brandMap.set(key, b);
+  }
+
+  const brands = Array.from(brandMap.values()).sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
 
   if (!brands.length) return;
 
@@ -480,7 +545,7 @@ function handleTopMenu(action, clickedBtn) {
 
   if (action === 'makeup') {
     setPromo('all', false);
-    setCategory('Todas');
+    setCategory('Maquillaje');
     goToView('home');
     window.setTimeout(() => {
       els.sectionProducts?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -508,43 +573,131 @@ function handleTopMenu(action, clickedBtn) {
   }
 }
 
-function bindAdsAutoScroll() {
+function bindAdsCarousel() {
   if (!els.adsScroller) return;
 
+  const viewport = els.adsScroller;
+  const track = els.adsTrack;
+  const dotsWrap = els.adsDots;
+  const prevBtn = els.adsPrevBtn;
+  const nextBtn = els.adsNextBtn;
+
+  if (!track || !dotsWrap) return;
+
+  const slides = Array.from(track.querySelectorAll('.ads-slide'));
+  if (!slides.length) return;
+
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-  if (reduceMotion) return;
+  const behavior = reduceMotion ? 'auto' : 'smooth';
 
-  let paused = false;
+  let activeIndex = 0;
+  let raf = 0;
 
-  const pause = () => {
-    paused = true;
+  const clampIndex = (i) => {
+    const total = slides.length;
+    if (total <= 0) return 0;
+    return ((i % total) + total) % total;
   };
 
-  const resume = () => {
-    paused = false;
+  const scrollToIndex = (index) => {
+    const safe = clampIndex(index);
+    const slide = slides[safe];
+    if (!slide) return;
+    viewport.scrollTo({ left: slide.offsetLeft, behavior });
   };
 
-  els.adsScroller.addEventListener('mouseenter', pause);
-  els.adsScroller.addEventListener('mouseleave', resume);
-  els.adsScroller.addEventListener('pointerdown', pause, { passive: true });
-  els.adsScroller.addEventListener('pointerup', resume, { passive: true });
-  els.adsScroller.addEventListener('touchstart', pause, { passive: true });
-  els.adsScroller.addEventListener('touchend', resume, { passive: true });
+  const getClosestIndex = () => {
+    const center = viewport.scrollLeft + viewport.clientWidth / 2;
+    let best = 0;
+    let bestDist = Number.POSITIVE_INFINITY;
 
-  const speed = 0.35; // px/frame aprox
-
-  const tick = () => {
-    if (!paused) {
-      els.adsScroller.scrollLeft += speed;
-      const max = els.adsScroller.scrollWidth - els.adsScroller.clientWidth;
-      if (max > 0 && els.adsScroller.scrollLeft >= max - 1) {
-        els.adsScroller.scrollLeft = 0;
+    for (let i = 0; i < slides.length; i++) {
+      const slide = slides[i];
+      const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
+      const dist = Math.abs(center - slideCenter);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
       }
     }
-    window.requestAnimationFrame(tick);
+
+    return best;
   };
 
-  window.requestAnimationFrame(tick);
+  const renderDots = () => {
+    dotsWrap.innerHTML = '';
+    for (let i = 0; i < slides.length; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'ads-dot';
+      dot.dataset.index = String(i);
+      dot.setAttribute('aria-label', `Ir a publicidad ${i + 1}`);
+
+      dot.addEventListener('click', () => {
+        scrollToIndex(i);
+      });
+
+      dotsWrap.appendChild(dot);
+    }
+  };
+
+  const updateUI = () => {
+    const dots = Array.from(dotsWrap.querySelectorAll('.ads-dot'));
+    for (let i = 0; i < dots.length; i++) {
+      const isActive = i === activeIndex;
+      dots[i].classList.toggle('is-active', isActive);
+      if (isActive) {
+        dots[i].setAttribute('aria-current', 'true');
+      } else {
+        dots[i].removeAttribute('aria-current');
+      }
+    }
+
+    if (slides.length < 2) {
+      prevBtn?.setAttribute('hidden', '');
+      nextBtn?.setAttribute('hidden', '');
+      dotsWrap.setAttribute('hidden', '');
+    } else {
+      prevBtn?.removeAttribute('hidden');
+      nextBtn?.removeAttribute('hidden');
+      dotsWrap.removeAttribute('hidden');
+    }
+  };
+
+  renderDots();
+  updateUI();
+
+  prevBtn?.addEventListener('click', () => {
+    scrollToIndex(activeIndex - 1);
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    scrollToIndex(activeIndex + 1);
+  });
+
+  viewport.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = window.requestAnimationFrame(() => {
+      raf = 0;
+      const idx = getClosestIndex();
+      if (idx !== activeIndex) {
+        activeIndex = idx;
+        updateUI();
+      }
+    });
+  });
+
+  viewport.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      scrollToIndex(activeIndex - 1);
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      scrollToIndex(activeIndex + 1);
+    }
+  });
 }
 
 function getBrandInitials(name) {
@@ -576,7 +729,7 @@ function getCategoryIconSvg(category) {
     `;
   }
 
-  if (key.includes('rost') || key.includes('cara') || key.includes('fac')) {
+  if (key.includes('rost') || key.includes('cara') || key.includes('fac') || key.includes('base')) {
     return `
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2Zm-3 9a1.2 1.2 0 1 1 1.2-1.2A1.2 1.2 0 0 1 9 11Zm6 0a1.2 1.2 0 1 1 1.2-1.2A1.2 1.2 0 0 1 15 11Zm-7.1 3.7a1 1 0 0 1 1.4.2 3.4 3.4 0 0 0 5.4 0 1 1 0 0 1 1.6 1.2 5.4 5.4 0 0 1-8.6 0 1 1 0 0 1 .2-1.4Z"/>
@@ -730,7 +883,23 @@ function openModal(productId) {
   els.modalTitle.textContent = product.name;
   els.modalImage.src = product.image;
   els.modalImage.alt = product.name;
-  els.modalCategory.textContent = `Categoría: ${product.category}${product.brand ? ` · ${product.brand}` : ''}`;
+
+  if (els.modalCategory) {
+    els.modalCategory.textContent = product.category;
+  }
+
+  if (els.modalBrand) {
+    const hasBrand = Boolean(String(product.brand || '').trim());
+    els.modalBrand.textContent = hasBrand ? String(product.brand).trim() : '';
+    els.modalBrand.toggleAttribute('hidden', !hasBrand);
+  }
+
+  if (els.modalOldPrice) {
+    const showOld = typeof product.oldPrice === 'number' && product.oldPrice > product.price;
+    els.modalOldPrice.textContent = showOld ? formatMoney(product.oldPrice) : '';
+    els.modalOldPrice.toggleAttribute('hidden', !showOld);
+  }
+
   els.modalPrice.textContent = formatMoney(product.price);
   els.modalDesc.textContent = product.description || '';
 
@@ -1046,7 +1215,7 @@ function normalizeProduct(raw) {
   const imageRaw = String(raw?.image ?? raw?.imagen ?? '').trim();
   const image = imageRaw || makePlaceholderImage(name || 'Producto');
 
-  const description = String(raw?.description ?? '').trim();
+  const description = String(raw?.description ?? raw?.descripcion ?? raw?.descripción ?? '').trim();
 
   return {
     id: id || cryptoSafeId(name),
@@ -1061,8 +1230,15 @@ function normalizeProduct(raw) {
 }
 
 function toPesoInt(value) {
-  const n = Number(value);
-  return Number.isFinite(n) ? Math.round(n) : 0;
+  if (typeof value === 'number') return Number.isFinite(value) ? Math.round(value) : 0;
+  const raw = String(value ?? '').trim();
+  if (!raw) return 0;
+
+  // Acepta formatos como "$ 32.000", "57.000", "15000"
+  const digits = raw.replaceAll(/[^0-9]/g, '');
+  if (!digits) return 0;
+  const n = Number.parseInt(digits, 10);
+  return Number.isFinite(n) ? n : 0;
 }
 
 function cryptoSafeId(seed) {
@@ -1085,6 +1261,14 @@ async function loadProductsFromCsv(url) {
     return typeof i === 'number' ? row[i] : '';
   };
 
+  const getAny = (row, keys) => {
+    for (const key of keys) {
+      const val = get(row, key);
+      if (val !== '' && val !== null && typeof val !== 'undefined') return val;
+    }
+    return '';
+  };
+
   const out = [];
 
   for (const row of rows.slice(1)) {
@@ -1097,6 +1281,7 @@ async function loadProductsFromCsv(url) {
     const precioActualStr = String(get(row, 'precio_actual')).trim();
 
     const imagen = String(get(row, 'imagen')).trim();
+    const descripcion = String(getAny(row, ['descripcion', 'descripción', 'description'])).trim();
 
     if (!nombre) continue;
 
@@ -1108,7 +1293,7 @@ async function loadProductsFromCsv(url) {
       oldPrice: precioAnteriorStr ? toPesoInt(precioAnteriorStr) : null,
       price: precioActualStr ? toPesoInt(precioActualStr) : 0,
       image: imagen,
-      description: ''
+      description: descripcion
     });
   }
 

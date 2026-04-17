@@ -1,2 +1,5 @@
-id,nombre,categoria,marca,precio_anterior,precio_actual,imagen
-1,Labial Mate Rosé,Labios,Trendy,45000,32000,imagenes/labial-rose.jpg
+id,nombre,categoria,marca,precio_anterior,precio_actual,imagen,descripcion
+1,Labial Mate Rosé,Labios,Trendy,45000,32000,imagenes/labial-rose.jpg,Lorem imsup
+2,BASE MATE,Base,ELAYQ,,32000,imagenes/producto1.jpeg,Lorem imsup
+3,PALETA SOMBRAS MEDELLIN,Maquillaje,ENGOL,,57000,imagenes/producto2.jpeg,Lorem imsup
+4,BRILLO DASH,Labios,TRENDY,,15000,imagenes/producto3.jpeg,Lorem imsup

@@ -7,21 +7,27 @@
   (por ejemplo con `python -m http.server`).
 */
 
-const CACHE_NAME = 'magaz-shell-v8';
+const CACHE_NAME = 'magaz-shell-v15';
 
 // Archivos esenciales (app shell)
 const APP_SHELL = [
   './',
   './index.html',
-  './style.css',
-  './script.js',
+  '/style.css?v=15',
+  '/script.js?v=15',
   './manifest.json',
   './productos.csv',
   './assets/logo.svg',
   './icons/icon-192.svg',
   './icons/icon-512.svg',
   './icons/maskable.svg',
-  './imagenes/labial-rose.jpg'
+  './publicidad/publicidad1.jpg',
+  './publicidad/publicidad2.jpg',
+  './publicidad/publicidad3.jpg',
+  './imagenes/labial-rose.jpg',
+  './imagenes/producto1.jpeg',
+  './imagenes/producto2.jpeg',
+  './imagenes/producto3.jpeg'
 ];
 
 self.addEventListener('install', (event) => {
